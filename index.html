@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scottsdale · August 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --terra: #C4683A; --terra-l: #E08B65; --sand: #F5E6D3; --sand-d: #E8D5B7;
+    --navy: #1A2744; --navy-m: #2C3E6B; --sage: #7A9068; --gold: #C9A84C;
+    --white: #FDFAF6; --text: #2A1F14; --muted: #7A6355;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--text); font-family: 'Jost', sans-serif; font-weight: 300; line-height: 1.7; }
+
+  /* HERO */
+  .hero { background: var(--navy); min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 24px 80px; position: relative; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+  .o1 { width: 500px; height: 500px; background: rgba(196,104,58,.18); top: -120px; right: -160px; }
+  .o2 { width: 400px; height: 400px; background: rgba(122,144,104,.13); bottom: -80px; left: -100px; }
+  .o3 { width: 280px; height: 280px; background: rgba(201,168,76,.11); bottom: 80px; right: 80px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .35em; text-transform: uppercase; color: var(--terra-l); margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(56px, 9vw, 108px); font-weight: 400; line-height: .92; color: #fff; margin-bottom: 10px; position: relative; }
+  .hero h1 em { font-style: italic; color: var(--terra-l); }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 34px); font-style: italic; color: rgba(245,230,211,.75); margin-bottom: 36px; position: relative; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 44px; position: relative; }
+  .chip { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 100px; padding: 7px 18px; font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--sand); }
+  .heat-box { background: linear-gradient(135deg, rgba(196,104,58,.22), rgba(196,104,58,.08)); border: 1px solid rgba(196,104,58,.45); border-radius: 14px; padding: 18px 26px; max-width: 520px; position: relative; }
+  .heat-box .ht { font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--terra-l); margin-bottom: 5px; }
+  .heat-box p { font-size: 13px; color: var(--sand); line-height: 1.65; }
+  .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,.25); font-size: 9px; letter-spacing: .25em; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .3 } 50% { opacity: .9 } }
+
+  /* PROPERTY STRIP */
+  .prop-strip { background: var(--terra); padding: 18px 40px; display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; }
+  .pname { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: #fff; }
+  .plabel { font-size: 10px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+  .pdiv { width: 1px; height: 34px; background: rgba(255,255,255,.22); }
+  .pam { font-size: 12.5px; color: rgba(255,255,255,.85); }
+
+  /* SECTIONS */
+  .section { padding: 72px 24px; max-width: 1080px; margin: 0 auto; }
+  .slabel { font-size: 10px; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; color: var(--terra); margin-bottom: 14px; }
+  .stitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 54px); font-weight: 400; line-height: 1.1; color: var(--navy); margin-bottom: 44px; }
+  .stitle em { font-style: italic; color: var(--terra); }
+  .rule { width: 56px; height: 2px; background: var(--terra); margin-bottom: 44px; }
+
+  /* DAY CARDS */
+  .days { display: flex; flex-direction: column; gap: 44px; }
+  .day-card { background: var(--white); border: 1px solid var(--sand-d); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 28px rgba(26,39,68,.06); }
+  .day-head { padding: 26px 34px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid var(--sand-d); }
+  .day-head.c1 { background: linear-gradient(135deg, var(--navy), var(--navy-m)); }
+  .day-head.c2 { background: linear-gradient(135deg, var(--terra), #A8532B); }
+  .day-head.c3 { background: linear-gradient(135deg, var(--sage), #5C7050); }
+  .day-head.c4 { background: linear-gradient(135deg, #8E6B3A, #6B4F26); }
+  .day-num { font-family: 'Cormorant Garamond', serif; font-size: 68px; font-weight: 400; line-height: 1; color: rgba(255,255,255,.13); flex-shrink: 0; }
+  .day-info .dlabel { font-size: 10px; font-weight: 600; letter-spacing: .35em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 3px; }
+  .day-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3.5vw, 38px); font-weight: 500; color: #fff; line-height: 1.1; }
+  .day-mood { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: rgba(255,255,255,.6); margin-left: auto; }
+  .day-body { padding: 32px 34px; }
+
+  /* HEAT ALERT */
+  .heat-alert { background: linear-gradient(135deg, #FFF4EE, #FDEEE5); border: 1px solid rgba(196,104,58,.3); border-radius: 12px; padding: 16px 20px; margin-bottom: 26px; display: flex; gap: 14px; align-items: flex-start; }
+  .ha-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .ha-title { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--terra); margin-bottom: 4px; }
+  .heat-alert p { font-size: 12.5px; color: var(--muted); }
+
+  /* TIMELINE — fixed layout */
+  .timeline { display: flex; flex-direction: column; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 70px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--sand-d), transparent); }
+
+  .t-item { display: flex; gap: 0; padding: 16px 0; position: relative; align-items: flex-start; }
+
+  /* Left column: fixed width so time text never clips */
+  .t-left { width: 70px; flex-shrink: 0; padding-right: 16px; text-align: right; padding-top: 3px; position: relative; }
+  .t-time { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: .04em; display: block; }
+  .t-dot { position: absolute; right: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--terra); border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--terra); z-index: 1; }
+
+  .t-right { padding-left: 20px; flex: 1; }
+
+  /* TAGS */
+  .t-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 2px 9px; border-radius: 100px; margin-bottom: 5px; }
+  .tag-hike     { background: rgba(122,144,104,.15); color: var(--sage); }
+  .tag-wine     { background: rgba(196,104,58,.13); color: var(--terra); }
+  .tag-shop     { background: rgba(26,39,68,.09); color: var(--navy); }
+  .tag-food     { background: rgba(201,168,76,.15); color: #7A5C14; }
+  .tag-pool     { background: rgba(44,62,107,.1); color: var(--navy-m); }
+  .tag-fun      { background: rgba(196,104,58,.1); color: var(--terra); }
+  .tag-travel   { background: rgba(122,144,104,.1); color: var(--sage); }
+  .tag-coffee   { background: rgba(107,71,38,.12); color: #6B4726; }
+  .tag-grocery  { background: rgba(26,39,68,.08); color: var(--navy-m); }
+  .tag-hibachi  { background: rgba(196,104,58,.18); color: #A8380A; }
+
+  .t-title { font-weight: 600; font-size: 14.5px; color: var(--navy); margin-bottom: 4px; }
+  .t-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* Cost pills */
+  .cost-pill { background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.3); border-radius: 100px; padding: 3px 11px; font-size: 11px; font-weight: 600; color: #7A5C14; white-space: nowrap; }
+
+  /* Distance pills */
+  .dist-row { display: flex; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
+  .dist-pill { background: var(--sand); border-radius: 100px; padding: 3px 11px; font-size: 11px; font-weight: 500; color: var(--muted); }
+
+  /* Budget breakdown */
+  .budget-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .budget-card { background: var(--white); border: 1px solid var(--sand-d); border-radius: 14px; padding: 20px; }
+  .budget-card .bc-label { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .budget-card .bc-amount { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .budget-card .bc-detail { font-size: 12px; color: var(--muted); }
+  .budget-card.highlight { background: var(--navy); border-color: var(--navy); }
+  .budget-card.highlight .bc-label { color: var(--terra-l); }
+  .budget-card.highlight .bc-amount { color: #fff; }
+  .budget-card.highlight .bc-detail { color: rgba(255,255,255,.55); }
+  .budget-total { background: linear-gradient(135deg, var(--terra), #A8532B); border-radius: 14px; padding: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+  .budget-total .bt-label { font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 4px; }
+  .budget-total .bt-amount { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; color: #fff; line-height: 1; }
+  .budget-total .bt-note { font-size: 12px; color: rgba(255,255,255,.6); }
+  .budget-line { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--sand-d); font-size: 13px; }
+  .budget-line:last-child { border-bottom: none; }
+  .budget-line .bl-name { color: var(--text); }
+  .budget-line .bl-cost { font-weight: 600; color: var(--navy); }
+  .budget-line .bl-note { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .t-tip { margin-top: 9px; background: var(--sand); border-left: 3px solid var(--gold); padding: 8px 13px; border-radius: 0 8px 8px 0; font-size: 12px; color: var(--muted); }
+
+  /* Wine stops */
+  .wine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; margin-top: 12px; }
+  .wine-stop { background: linear-gradient(135deg, rgba(196,104,58,.07), rgba(196,104,58,.02)); border: 1px solid rgba(196,104,58,.2); border-radius: 10px; padding: 11px 14px; }
+  .ws-name { font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 2px; }
+  .ws-note { font-size: 11px; color: var(--muted); }
+
+  /* Hibachi callout */
+  .hib-box { background: linear-gradient(135deg, var(--navy), var(--navy-m)); border-radius: 14px; padding: 22px 26px; margin-top: 14px; }
+  .hib-box .hb-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 500; color: #fff; margin-bottom: 10px; }
+  .hib-box p { font-size: 12.5px; color: rgba(255,255,255,.72); line-height: 1.65; margin-bottom: 7px; }
+  .hib-box p:last-child { margin-bottom: 0; }
+  .hib-box strong { color: rgba(255,255,255,.92); }
+
+  /* Extras */
+  .extras-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+  .extra-card { background: var(--sand); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; }
+  .extra-card::before { content: ''; position: absolute; top: 0; right: 0; width: 70px; height: 70px; background: var(--terra); opacity: .07; border-radius: 50%; transform: translate(18px, -18px); }
+  .ex-icon { font-size: 26px; margin-bottom: 10px; }
+  .ex-title { font-weight: 600; font-size: 14.5px; color: var(--navy); margin-bottom: 5px; }
+  .ex-desc { font-size: 12.5px; color: var(--muted); }
+
+  /* Tips */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
+  .tip { background: var(--navy); border-radius: 14px; padding: 20px; }
+  .tip .ti { font-size: 18px; margin-bottom: 8px; }
+  .tip .tit { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--terra-l); margin-bottom: 5px; }
+  .tip p { font-size: 12px; color: rgba(255,255,255,.68); line-height: 1.6; }
+
+  /* Footer */
+  .footer { background: var(--navy); padding: 60px 24px 40px; text-align: center; }
+  .footer h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 6vw, 60px); font-weight: 400; font-style: italic; color: #fff; margin-bottom: 10px; }
+  .footer p { font-size: 12px; color: rgba(255,255,255,.35); margin-top: 36px; }
+
+  /* MEDIA STRIPS */
+  .media-strip { display: flex; align-items: center; gap: 10px; margin-top: 13px; flex-wrap: wrap; }
+  .ms-img { width: 90px; height: 65px; object-fit: cover; border-radius: 8px; flex-shrink: 0; display: block; }
+  .ms-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .tt-btn { display: inline-flex; align-items: center; gap: 5px; background: #010101; color: #fff !important; border-radius: 100px; padding: 5px 13px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+  .tt-btn::before { content: '♪'; font-size: 12px; }
+  .maps-btn { display: inline-flex; align-items: center; gap: 4px; background: var(--sand); color: var(--navy) !important; border-radius: 100px; padding: 5px 13px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-decoration: none; white-space: nowrap; border: 1px solid var(--sand-d); }
+
+  /* AIRBNB CAROUSEL */
+  .carousel-track { display: flex; overflow-x: scroll; scroll-snap-type: x mandatory; gap: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 18px; cursor: grab; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-slide { flex-shrink: 0; width: 62%; scroll-snap-align: start; border-radius: 14px; overflow: hidden; height: 300px; }
+  .carousel-slide:first-child { width: 68%; }
+  .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; pointer-events: none; }
+  .carousel-hint { font-size: 10.5px; color: rgba(255,255,255,.35); margin-top: 10px; text-align: right; letter-spacing: .08em; }
+
+  @media (max-width: 600px) {
+    .carousel-slide { width: 80%; }
+    .carousel-slide:first-child { width: 80%; }
+    .ms-img { width: 75px; height: 55px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- add mobile fix for hib-box -->
+<style>
+  @media (max-width: 700px) {
+    .day-head { padding: 18px 20px; gap: 14px; }
+    .day-body { padding: 22px 18px; }
+    .day-mood { display: none; }
+    .t-left { width: 54px; padding-right: 8px; }
+    .t-time { font-size: 9px; white-space: normal; }
+    .timeline::before { left: 54px; }
+    .prop-strip { flex-direction: column; gap: 10px; text-align: center; }
+    .pdiv { display: none; }
+    .hib-box { padding: 16px 16px; }
+    .hib-box p { font-size: 12px; }
+    .budget-line { flex-direction: row; flex-wrap: wrap; }
+    .budget-line .bl-cost { font-size: 14px; text-align: right; }
+    .budget-line > div:last-child { margin-left: auto; text-align: right; }
+    .budget-total { flex-direction: column; }
+    .bt-amount { font-size: 40px !important; }
+    .t-right { overflow-wrap: break-word; word-break: break-word; }
+    .dist-row { gap: 6px; }
+    .dist-pill, .cost-pill { font-size: 10px; }
+    .section { padding: 48px 16px; }
+  }
+</style>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="eyebrow">Scottsdale, Arizona</div>
+  <h1>Miranda's<br><em>Bachelorette</em></h1>
+  <div class="hero-sub">August 1–4, 2026</div>
+  <div class="chips">
+    <div class="chip">Sat Aug 1 → Tue Aug 4</div>
+    <div class="chip">Windsor, ON → DTW → PHX</div>
+    <div class="chip">10 Girls</div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>scroll</div>
+</section>
+
+<!-- AIRBNB AMENITIES -->
+<div style="background: var(--navy); padding: 52px 24px;">
+  <div style="max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+    <div>
+      <div class="slabel" style="color: var(--terra-l);">Your Home Base</div>
+      <h2 class="stitle" style="color: var(--white); margin-bottom: 10px; font-size: clamp(28px,4vw,42px);">Casa Bravada <em>at Kierland</em></h2>
+      <p style="font-size: 13.5px; color: rgba(255,255,255,.55); line-height: 1.8;">5121 E Windrose Drive, Scottsdale AZ 85254 &nbsp;·&nbsp; 5 bedrooms &nbsp;·&nbsp; 2 baths &nbsp;·&nbsp; Sleeps 10</p>
+    </div>
+    <a href="https://www.airbnb.ca/rooms/1574042879033761548?guests=1&adults=1&s=67&unique_share_id=0922a21b-419f-485d-a3df-0f6be950a61f" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; background: var(--terra); color: #fff !important; border-radius: 100px; padding: 10px 22px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-decoration: none; white-space: nowrap; text-transform: uppercase;">View on Airbnb</a>
+  </div>
+</div>
+
+<!-- ITINERARY -->
+<div class="section">
+  <div class="slabel">Some Ideas</div>
+  <h2 class="stitle">A Rough Plan for<br><em>Four Days</em></h2>
+  <div class="rule"></div>
+
+  <div class="days">
+
+    <!-- DAY 1 -->
+    <div class="day-card">
+      <div class="day-head c1">
+        <div class="day-num">01</div>
+        <div class="day-info">
+          <div class="dlabel">Saturday, August 1</div>
+          <div class="day-title">Arrival Day</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">~6:00 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-travel">Depart Windsor</span>
+              <div class="t-title">Windsor, ON → DTW Airport</div>
+              <div class="t-desc">Cross into Detroit via the Ambassador Bridge or Windsor-Detroit Tunnel. DTW is about 20–25 min once you're across.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~30–45 min total incl. border crossing</div>
+              </div>
+              <div class="t-tip">Aim to be at DTW by 7:00 AM — gives comfortable time for Delta check-in, bag drop, and security before the 8:35 AM departure.</div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">8:35 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-travel">Flight</span>
+              <div class="t-title">DTW → PHX · Delta Nonstop</div>
+              <div class="t-desc">1 free carry-on included; first checked bag is extra (CA$125 / US$90). Arrives Phoenix Sky Harbor 9:44 AM local time.</div>
+              <div class="dist-row">
+                <div class="dist-pill">Departs 8:35 AM · Arrives 9:44 AM PHX</div>
+                <div class="dist-pill">Nonstop · Delta · 4hr 9min</div>
+                <div class="cost-pill">CA$481/person (US$349 lowest fare)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">~10:15 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-travel">Luggage Drop</span>
+              <div class="t-title">Land + Uber to Casa Bravada — Drop Bags</div>
+              <div class="t-desc">Split into 2 Ubers from PHX. Luggage drop from 11 AM, official check-in at 4 PM.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~19 min Uber · PHX → Casa Bravada · 15.5 miles</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">11:30 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-grocery">Food + Groceries</span>
+              <div class="t-title">The Plaza on N Tatum — Lunch + Stock Up</div>
+              <div class="t-desc">Everything you need is right here — 1 mile from the house. Grab lunch at <strong>In-N-Out</strong> or <strong>Olive Garden</strong>. Stock up on groceries and drinks at <strong>Whole Foods</strong> or <strong>Sprouts</strong>. <strong>Target</strong> and <strong>TJ Maxx</strong> are in the same plaza.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~3 min Uber · 1 mile · N Tatum Blvd</div>
+                <div class="cost-pill">Price may vary</div>
+              </div>
+              <div class="t-tip">Plan around 2 hours here between the plaza run and the 4 PM check-in. Plenty to browse — no rush.</div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">~2:30 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-fun">Drinks</span>
+              <div class="t-title">SWIG + Trader Joe's</div>
+              <div class="t-desc">Pick your soda base, add coconut cream and flavoured syrup — genuinely refreshing in the heat. Drive-thru and walk-up. <strong>Trader Joe's</strong> is right across the street if you didn't grab wine at the plaza.</div>
+              <div class="dist-row">
+                <div class="dist-pill">4635 E Shea Blvd · ~7 min Uber from plaza · 2.5 miles</div>
+                <div class="dist-pill">Opens 9 AM Sat · closes 10 PM</div>
+                <div class="cost-pill">~CA$7–11/person drinks</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">4:00 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-pool">Check In</span>
+              <div class="t-title">Official Check-In + Settle In</div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">6:00 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-pool">House Time</span>
+              <div class="t-title">Pool + Hang Out + Bachelorette Games</div>
+              <div class="t-desc">Pool, drinks, dinner from whatever everyone picked up at the plaza. Once it cools off, bachelorette games. Early night — hike is at sunrise.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card">
+      <div class="day-head c2">
+        <div class="day-num">02</div>
+        <div class="day-info">
+          <div class="dlabel">Sunday, August 2</div>
+          <div class="day-title">Sunrise Hike + Dinner Out</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">6:00 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-coffee">Coffee</span>
+              <div class="t-title">Pre-Hike Coffee</div>
+              <div class="t-desc">Grab cold brew from the grocery stock-up the night before — easiest option. Or Starbucks N Tatum (~8 min, opens 3 AM) / Coffee Flats at the Westin (~8 min, opens 6 AM) if you want a hot coffee run.</div>
+              <div class="dist-row">
+                <div class="dist-pill">Starbucks N Tatum: ~8 min Uber · 3.2 miles · opens 3 AM</div>
+                <div class="dist-pill">Coffee Flats Westin: ~8 min Uber · opens 6 AM</div>
+                <div class="cost-pill">~CA$8–14/person drinks</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">6:45 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-hike">Hike</span>
+              <div class="t-title">Sunrise Hike — Pick One</div>
+              <div class="t-desc">Both are best started right at opening — aim to be done by 9 AM before the heat builds.</div>
+
+              <div style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div style="background: linear-gradient(135deg, rgba(122,144,104,.1), rgba(122,144,104,.04)); border: 1px solid rgba(122,144,104,.25); border-radius: 12px; padding: 14px;">
+                  <div style="font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px;">Option A · Moderate</div>
+                  <div style="font-weight: 600; font-size: 13.5px; color: var(--navy); margin-bottom: 4px;">Pinnacle Peak Trail</div>
+                  <div style="font-size: 12px; color: var(--muted);">3.5–4.1 mi out &amp; back · ~2–2.5 hrs · opens 6:45 AM · free</div>
+                  <div style="margin-top: 8px; font-size: 11px; color: var(--sage); font-weight: 600;">~25 min Uber · 16.5 miles · 26802 N 102nd Way, Scottsdale</div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(122,144,104,.1), rgba(122,144,104,.04)); border: 1px solid rgba(122,144,104,.25); border-radius: 12px; padding: 14px;">
+                  <div style="font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px;">Option B · Moderate</div>
+                  <div style="font-weight: 600; font-size: 13.5px; color: var(--navy); margin-bottom: 4px;">Gateway Trailhead — McDowell Sonoran Preserve</div>
+                  <div style="font-size: 12px; color: var(--muted);">4.4 mi loop · ~2 hrs · opens 7 AM · free · restrooms + water at trailhead</div>
+                  <div style="margin-top: 8px; font-size: 11px; color: var(--sage); font-weight: 600;">~19 min Uber · 9.3 miles · 18333 N Thompson Peak Pkwy, Scottsdale</div>
+                </div>
+              </div>
+
+              <div class="t-tip" style="margin-top:10px;">👗 Everyone wears <strong>black</strong> — Miranda wears <strong>white</strong>.</div>
+
+              <div class="dist-row" style="margin-top: 10px;">
+                <div class="cost-pill">Free trail</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">9:00 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-food">Breakfast</span>
+              <div class="t-title">Back to Casa Bravada — Group Breakfast</div>
+              <div class="t-desc">Head back, make breakfast in the chef's kitchen from what you stocked up. Rehydrate and decompress.</div>
+              <div class="dist-row">
+                <div class="dist-pill">Uber back from hike · ~20 min</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">10 AM–5 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-pool">Pool + Games</span>
+              <div class="t-title">House Hangout — Pool, Hot Tub &amp; Slow Afternoon</div>
+              <div class="t-desc">Peak heat — stay in or by the pool all afternoon. Pickleball if you're up early enough, hot tub, music.</div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">6:00 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-pool">Home</span>
+              <div class="t-title">Freshen Up + Get Ready</div>
+              <div class="t-desc">Get ready for dinner. Temps drop noticeably after 6 PM.</div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">7:30 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-food">Dinner</span>
+              <div class="t-title">Dinner Out — Old Town · TBD</div>
+              <div class="t-desc">Old Town Scottsdale. Restaurant TBD — book 2–3 weeks ahead for a group of 10.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~18 min Uber · 9.7 miles · Old Town</div>
+                <div class="cost-pill">~CA$83–110/person dinner est.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">~10:00 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-fun">Optional Night Out</span>
+              <div class="t-title">Bars — TBD</div>
+              <div class="t-desc">Old Town has some of the best bar strips in Arizona — rooftop bars, cocktail lounges, live music, all within walking distance of each other.</div>
+              <div class="dist-row">
+                <div class="dist-pill">All walkable within Old Town · or short Uber between spots</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-card">
+      <div class="day-head c3">
+        <div class="day-num">03</div>
+        <div class="day-info">
+          <div class="dlabel">Monday, August 3</div>
+          <div class="day-title">Chill Morning + Shopping + Hibachi Night</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">9:30 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-coffee">Brunch</span>
+              <div class="t-title">JoJo's Coffeehouse — Coffee Flight + Brunch</div>
+              <div class="t-desc">Coffee flights, mimosa flights, brunch. Natural first stop before Fashion Square. Opens 7 AM, closes 2 PM — don't sleep in too long.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~20 min Uber · 10.2 miles · 3712 N Scottsdale Rd</div>
+                <div class="dist-pill">★ 4.3 · Brunch café · $$ · opens 7 AM · closes 2 PM</div>
+                <div class="cost-pill">Price may vary</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">11:30 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-shop">Shopping</span>
+              <div class="t-title">TJ Maxx + Scottsdale Fashion Square</div>
+              <div class="t-desc"><strong>TJ Maxx</strong> first for deals, then <strong>Fashion Square</strong> across the street — 250+ stores, fully AC'd. Perfect for peak afternoon heat.</div>
+              <div class="dist-row">
+                <div class="dist-pill">TJ Maxx: ~20 min Uber · 10.2 miles (4370 N Miller Rd)</div>
+                <div class="dist-pill">Fashion Square: walkable from TJ Maxx · 0.3 miles</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">4:30 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-shop">Shopping</span>
+              <div class="t-title">Old Town Boutiques + 5th Avenue (Optional)</div>
+              <div class="t-desc">Turquoise jewellery, leather goods, local art. <strong>Leela Market</strong> and <strong>Rolling Rack Boutique</strong>. Skip if the group is done.</div>
+              <div class="dist-row">
+                <div class="dist-pill">Walkable from Fashion Square · Old Town</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">5:30 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-pool">Home</span>
+              <div class="t-title">Back to Casa Bravada — Pool + Freshen Up</div>
+              <div class="t-desc">Head home, cool off in the pool while the chef sets up in the backyard.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~18 min Uber from Old Town/Fashion Square · 9.7 miles</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">7:30 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-hibachi">Hibachi Night</span>
+              <div class="t-title">Private Hibachi Chef at Casa Bravada</div>
+              <div class="t-desc">Chef comes to the house — full teppanyaki show in the backyard. Salad, fried rice, vegetables, choice of 2 proteins (chicken, steak, shrimp, scallops, or salmon). Book 3–4 weeks ahead.</div>
+              <div class="dist-row" style="margin-top: 10px;">
+                <div class="cost-pill">~CA$90/person</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">9:30 PM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-fun">Last Night</span>
+              <div class="t-title">Last Night</div>
+              <div class="t-desc">Already home. Crack open drinks, enjoy the backyard. Last night.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-card">
+      <div class="day-head c4">
+        <div class="day-num">04</div>
+        <div class="day-info">
+          <div class="dlabel">Tuesday, August 4</div>
+          <div class="day-title">Departure Morning</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">7:30 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-coffee">Coffee</span>
+              <div class="t-title">Last Morning at Casa Bravada</div>
+              <div class="t-desc">Slow morning. Fridge leftovers, final photos. 10 AM checkout.</div>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-left"><span class="t-time">8:45 AM</span><div class="t-dot"></div></div>
+            <div class="t-right">
+              <span class="t-tag tag-travel">Check Out</span>
+              <div class="t-title">Check Out + Uber to PHX</div>
+              <div class="t-desc">Leave by 8:45 AM. ~19 min / 15.5 miles to PHX. 90 min at airport is comfortable for bag drop and security.</div>
+              <div class="dist-row">
+                <div class="dist-pill">~19 min Uber · Casa Bravada → PHX · 15.5 miles</div>
+                <div class="dist-pill">Departs PHX 10:58 AM · Arrives DTW 5:46 PM</div>
+              </div>
+              <div class="t-tip">Nonstop Delta return — 3hr 48min.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BUDGET BREAKDOWN -->
+<div class="section" style="padding-bottom: 48px;">
+  <div class="slabel">Money Stuff</div>
+  <h2 class="stitle">Rough Cost <em>per Person</em></h2>
+  <div class="rule"></div>
+  <p style="font-size: 13px; color: var(--muted); margin-bottom: 32px; max-width: 640px;">All prices in Canadian dollars (USD × 1.38, rate as of April 2026). Based on 10 guests splitting everything. Estimates will vary based on how many wine stops, how much shopping, and tip generosity.</p>
+
+  <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 18px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 16px rgba(26,39,68,.05);">
+    <div class="budget-line">
+      <div><div class="bl-name">✈️ Flights (round trip)</div></div>
+      <div style="text-align:right"><div class="bl-cost">CA$481</div><div class="bl-note">US$349 × 1.38 · DTW → PHX, per person</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🏠 Airbnb (Casa Bravada)</div></div>
+      <div style="text-align:right"><div class="bl-cost">CA$290</div><div class="bl-note">CA$2,606 total ÷ 9 paying guests · Miranda's share covered</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🛒 Groceries — Day 1 stock-up</div></div>
+      <div style="text-align:right"><div class="bl-cost">Price may vary</div><div class="bl-note">Fry's / Sprouts / Target</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🍔 Lunch + Dinner — Day 1 (plaza)</div></div>
+      <div style="text-align:right"><div class="bl-cost">Price may vary</div><div class="bl-note">In-N-Out / Whole Foods / Olive Garden</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🥤 SWIG Dirty Sodas — Day 1</div></div>
+      <div style="text-align:right"><div class="bl-cost">Price may vary</div><div class="bl-note">E Shea Blvd · Day 1</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">☕ Coffee (hike morning)</div></div>
+      <div style="text-align:right"><div class="bl-cost">Price may vary</div><div class="bl-note">Starbucks N Tatum or Coffee Flats</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🍽 Dinner Out — Day 2 (TBD, Old Town)</div></div>
+      <div style="text-align:right"><div class="bl-cost">~CA$83–110</div><div class="bl-note">Food + drinks + tip, estimated · Old Town</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">☕ JoJo's Coffeehouse — Day 3 brunch</div></div>
+      <div style="text-align:right"><div class="bl-cost">Price may vary</div><div class="bl-note">Coffee flight + brunch · near Fashion Square</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🍣 Private Hibachi Chef Night — Day 3</div></div>
+      <div style="text-align:right"><div class="bl-cost">~CA$90</div><div class="bl-note">Per person · Monday night</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🛍 Shopping (Kierland, TJ Maxx, Fashion Square, Target)</div></div>
+      <div style="text-align:right"><div class="bl-cost">Price may vary</div><div class="bl-note">Entirely up to you</div></div>
+    </div>
+    <div class="budget-line">
+      <div><div class="bl-name">🚗 Ubers (estimated for the weekend)</div></div>
+      <div style="text-align:right"><div class="bl-cost">~CA$85–110</div><div class="bl-note">Check Uber app for live pricing · split across 2 cars</div></div>
+    </div>
+  </div>
+
+  <div class="budget-total">
+    <div>
+      <div class="bt-label">Estimated Total per Person</div>
+      <div class="bt-amount">~CA$1,080</div>
+      <div class="bt-note">Estimate only · does not include shopping, coffees, or snack purchases</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BONUS IDEAS -->
+<div style="background: var(--sand); padding: 48px 24px;">
+  <div style="max-width: 1080px; margin: 0 auto;">
+    <div class="slabel">Nice to Have</div>
+    <h2 class="stitle" style="margin-bottom: 28px;">Bonus <em>Ideas</em></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;">
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">🐴</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Horseback Riding</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">~25 miles north · ~40 min Uber</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">🌵</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Desert Botanical Garden</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">~13 miles south · ~25 min Uber</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">⛰️</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Tom's Thumb Hike</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">~16 miles east · ~25 min Uber · free</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">🏔️</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Camelback Mountain</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">~10 miles south · ~15 min Uber · free</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">☕</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">La La Land Café</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">~2.8 miles · ~10 min Uber</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">🤠</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Custom Cowboy Hat Bar</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Old Town · ~8 miles · ~20 min Uber</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">🎈</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Hot Air Balloon Ride</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Pickup varies · ~20–30 min Uber</div></div>
+      </div>
+      <div style="background: var(--white); border: 1px solid var(--sand-d); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 20px; flex-shrink: 0;">🍷</span>
+        <div><div style="font-weight: 600; font-size: 13px; color: var(--navy);">Sorso Wine Room</div><div style="font-size: 11px; color: var(--muted); margin-top: 2px;">~5 miles · ~12 min Uber · Scottsdale Quarter</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM BANNER -->
+<div style="background: var(--navy); padding: 36px 24px; text-align: center;">
+  <p style="font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 3vw, 26px); font-style: italic; color: rgba(255,255,255,.5); margin: 0; letter-spacing: .04em;">August 1–4, 2026 &nbsp;·&nbsp; Scottsdale, Arizona &nbsp;·&nbsp; Casa Bravada at Kierland &nbsp;·&nbsp; 10 Guests</p>
+</div>
+
+</body>
+</html>
